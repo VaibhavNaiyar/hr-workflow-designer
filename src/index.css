@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* Fonts only in @theme — these never change with mode */
+@theme {
+  --font-display: 'Figtree', sans-serif;
+  --font-body: 'Figtree', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+/* ── Dark mode (default) ───────────────────────────────────────── */
+:root {
+  --color-canvas: #0a0a0a;
+  --color-panel: #111111;
+  --color-surface: #171717;
+  --color-surface-raised: #1e1e1e;
+  --color-border: #2a2a2a;
+  --color-border-subtle: #1e1e1e;
+
+  --color-text: #e2e2e2;
+  --color-text-muted: #636363;
+  --color-text-dim: #333333;
+
+  --color-accent: #c9a86c;
+  --color-accent-dim: rgba(201,168,108,0.12);
+  --color-accent-glow: rgba(201,168,108,0.25);
+
+  --color-node-start: #1de9b6;
+  --color-node-task: #60a5fa;
+  --color-node-approval: #a78bfa;
+  --color-node-auto: #fb923c;
+  --color-node-end: #f87171;
+}
+
+/* ── Light mode ────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --color-canvas: #eef0f6;
+  --color-panel: #ffffff;
+  --color-surface: #f5f6fb;
+  --color-surface-raised: #eceef7;
+  --color-border: #d6daea;
+  --color-border-subtle: #e6e8f2;
+
+  --color-text: #0d1020;
+  --color-text-muted: #5a6880;
+  --color-text-dim: #9aa3bc;
+
+  --color-accent: #a07828;
+  --color-accent-dim: rgba(160,120,40,0.10);
+  --color-accent-glow: rgba(160,120,40,0.20);
+
+  --color-node-start: #0dba8f;
+  --color-node-task: #2d86e8;
+  --color-node-approval: #7c5ce8;
+  --color-node-auto: #e07020;
+  --color-node-end: #e04040;
+}
+
+/* ── Global resets ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Figtree', sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ── React Flow overrides ──────────────────────────────────────── */
+.react-flow__background { background-color: var(--color-canvas) !important; }
+.react-flow__minimap { background: var(--color-panel) !important; border: 1px solid var(--color-border) !important; border-radius: 6px !important; }
+.react-flow__minimap-mask { fill: rgba(10,10,10,0.6) !important; }
+[data-theme="light"] .react-flow__minimap-mask { fill: rgba(238,240,246,0.6) !important; }
+.react-flow__controls { background: var(--color-panel) !important; border: 1px solid var(--color-border) !important; border-radius: 8px !important; box-shadow: 0 4px 24px rgba(0,0,0,0.15) !important; overflow: hidden; }
+.react-flow__controls-button { background: var(--color-panel) !important; border: none !important; border-bottom: 1px solid var(--color-border) !important; color: var(--color-text-muted) !important; fill: var(--color-text-muted) !important; transition: background 0.15s, fill 0.15s !important; }
+.react-flow__controls-button:hover { background: var(--color-surface-raised) !important; fill: var(--color-text) !important; }
+.react-flow__controls-button:last-child { border-bottom: none !important; }
+.react-flow__edge-path { stroke: #3a3a3a !important; stroke-width: 2px; }
+[data-theme="light"] .react-flow__edge-path { stroke: #c0c4cc !important; }
+.react-flow__edge.selected .react-flow__edge-path { stroke: var(--color-accent) !important; }
+.react-flow__connection-path { stroke: var(--color-accent) !important; }
+.react-flow__attribution { display: none; }
+
+/* ── Node selection ring ───────────────────────────────────────── */
+.react-flow__node.selected > div {
+  outline: 1.5px solid var(--color-accent) !important;
+  outline-offset: 2px;
+}
+
+/* ── Handle dots ───────────────────────────────────────────────── */
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  border-width: 1.5px !important;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.react-flow__handle:hover { transform: scale(1.5); }
